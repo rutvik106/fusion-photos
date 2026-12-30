@@ -105,3 +105,5 @@ The **Build self-host installers** GitHub Actions workflow can be run manually t
 The macOS disk image is currently ad-hoc signed, and the Windows installer is unsigned. Arrange Apple Developer ID signing/notarization and Windows Authenticode signing before a public launch to provide a smooth installation experience. Manual workflow builds can be used for installation tests.
 
 The installer scripts are under [installers/](./installers/). They use the normal user data directory and launch the same server as the standalone binary, so the portable-drive and storage wizard behavior remains consistent.
+
+For a local release when the Windows runner is unavailable, build the same server binaries with `scripts/build_selfhost.sh --all` and run `desktop/installers/package-windows-nsis.sh` with the executable, architecture and output path. This uses NSIS and the same Windows launcher/startup behavior. Verify the installer extracts the matching tagged executable and launcher before distribution. The prebuilt Docker runtime image can likewise be assembled from the tagged Linux binaries with `desktop/installers/Dockerfile.prebuilt`.

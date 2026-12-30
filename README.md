@@ -26,7 +26,7 @@ Download `docker-compose.yml` from the latest release and save it in a folder. T
 docker compose up -d
 ```
 
-The release uses a prebuilt container. To build from source instead, use `docker-compose.selfhost.yml` in this repository.
+The release uses a prebuilt container. A [downloadable image archive](./docs/SELF_HOSTING.md#prebuilt-docker-image) is available for installing without registry access. To build from source, use `docker-compose.selfhost.yml` in this repository.
 
 Open **http://localhost:8080** in your browser and follow the 2-step **Setup Wizard**.
 

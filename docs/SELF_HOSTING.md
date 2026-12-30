@@ -28,6 +28,8 @@ On your computer, open [Fusion Photos Releases](https://github.com/rutvik106/fus
 | Ubuntu/Debian 64-bit PC | `fusion-photos-linux-amd64.deb` |
 | Ubuntu/Debian ARM | `fusion-photos-linux-arm64.deb` |
 
+The initial macOS installer has an ad-hoc signature and Developer ID notarization is pending. The Windows installer is unsigned. Download only from the official release and check its SHA-256 checksum against `SHA256SUMS.txt`. Your operating system may show a security confirmation when opening these installers.
+
 1. **Windows:** Open the installer and follow the prompts. When Windows asks about network access, allow it on your trusted private home network. Open Fusion Photos from the desktop or Start menu.
 2. **macOS:** Open the disk image, drag Fusion Photos into Applications, then open Fusion Photos. Allow access to the external drive you choose if macOS requests it.
 3. **Ubuntu/Debian:** Open the package with your system's software installer, install it and launch Fusion Photos from Applications. The package uses a per-user systemd service.

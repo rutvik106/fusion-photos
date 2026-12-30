@@ -12,7 +12,7 @@ Back up your photos directly to a **local or portable drive** (readable `Photos/
 
 ### Option 1 — Desktop installer (recommended)
 
-Visit [Fusion Photos Releases](https://github.com/rutvik106/fusion-photos/releases/latest) on the computer where you want to keep your photos. Choose the installer for Windows, macOS or Ubuntu/Debian Linux.
+Visit [Fusion Photos Releases](https://github.com/rutvik106/fusion-photos/releases/latest) on the computer where you want to keep your photos. Choose the installer for Windows, macOS or Ubuntu/Debian Linux. The first release includes macOS ad-hoc-signed and unsigned Windows installers. Operating-system security prompts may appear until trusted signing is available.
 
 Open Fusion Photos after installation. Your browser opens automatically to the setup wizard. Fusion Photos will also start when you sign in to your computer. Keep the computer awake and connected when you want to back up your phone.
 

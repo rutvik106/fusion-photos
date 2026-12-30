@@ -143,10 +143,23 @@ jobs:
             rm "$binary"
           done
           (cd packages && sha256sum * > SHA256SUMS.txt)
+          cat > release-notes.md <<'NOTES'
+          Install Fusion Photos on your computer, open the setup wizard, choose your photo storage and connect a phone using the pairing QR code.
+
+          - Windows: choose the setup executable for your PC architecture.
+          - macOS: open the universal disk image, drag Fusion Photos into Applications and launch it.
+          - Ubuntu/Debian: install the package matching your computer architecture.
+          - Docker: download docker-compose.yml and run docker compose up -d.
+
+          Signing status: the macOS app uses an ad-hoc signature and awaits Developer ID notarization; the Windows installers are unsigned. Operating-system security confirmations may appear. Verify your download against SHA256SUMS.txt.
+
+          See the self-hosting guide in the repository for installation and network instructions.
+          NOTES
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" packages/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file release-notes.md
           else
-            gh release create "$GITHUB_REF_NAME" packages/* --generate-notes
+            gh release create "$GITHUB_REF_NAME" packages/* --title "Fusion Photos $GITHUB_REF_NAME" --notes-file release-notes.md
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

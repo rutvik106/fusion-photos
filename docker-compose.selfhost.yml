@@ -1,0 +1,41 @@
+# Lightweight self-hosted stack: single container (Go API + embedded Web UI + SQLite).
+# No Postgres or MinIO required. For the developer stack with Postgres + MinIO, use docker-compose.yml.
+#
+# Quick start:
+#   docker compose -f docker-compose.selfhost.yml up -d --build
+#   Open http://localhost:8080
+
+services:
+  fusion-photos:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${FUSION_PORT:-8080}:8080"
+    environment:
+      ADDR: ":8080"
+      DATA_DIR: /data
+      FUSION_SETUP_WIZARD: "true"
+      FUSION_HEADLESS_SETUP: "false"
+      # Optional: set this if you access Fusion Photos via a domain or reverse proxy
+      # so QR pairing links and signed media URLs use the exact public URL.
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-}"
+    volumes:
+      # Stores SQLite database (fusion.db) and server config (fusion-config.json).
+      - fusiondata:/data
+      # Optional: uncomment and point at a host folder or external drive to store photos
+      # outside the Docker volume. Then pick /storage/FusionPhotos in the Setup Wizard.
+      #
+      # macOS:   - /Volumes/MyDrive/FusionPhotos:/storage
+      # Linux:   - /mnt/mydrive/FusionPhotos:/storage   (ensure UID 10001 can write to it; see docs/SELF_HOSTING.md)
+      # Windows: - D:/FusionPhotos:/storage
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  fusiondata:

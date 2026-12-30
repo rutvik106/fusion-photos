@@ -1,0 +1,23 @@
+# Prebuilt self-hosting image from the project's tagged releases.
+services:
+  fusion-photos:
+    image: ghcr.io/rutvik106/fusion-photos:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      DATA_DIR: /data
+      FUSION_HEADLESS_SETUP: "false"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-}"
+    volumes:
+      - fusiondata:/data
+      # Uncomment and adjust to use a host folder or external drive:
+      # - /path/to/photos:/storage
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+volumes:
+  fusiondata:

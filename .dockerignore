@@ -1,0 +1,12 @@
+.git
+android
+desktop
+infra
+dist
+web/node_modules
+web/dist
+web/tests/.build
+.env
+*.apk
+*.db
+*.log

@@ -36,7 +36,7 @@ jobs:
           done
           echo "postgres did not become ready" >&2
           exit 1
-      - name: integration tests (DB + S3: replication verification, reconciliation)
+      - name: "integration tests (DB + S3: replication verification, reconciliation)"
         run: FUSION_INTEGRATION=1 go test -run Integration -v ./...
 
   infra:

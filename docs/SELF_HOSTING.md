@@ -50,16 +50,14 @@ Stopping the server preserves your library and configured storage.
 
 ### Prebuilt Docker image
 
-If you already have Docker, download the release's `docker-compose.yml` and place it in its own directory. Run `docker compose up -d` and open http://localhost:8080.
-
-The release also includes downloadable Docker image archives for amd64 and arm64. If you cannot pull from the registry, save the matching archive in the same directory as the Compose file and load it locally:
+If you already have Docker, download the release's `docker-compose.yml` and matching Docker image archive (amd64 or arm64) and place them in their own directory. Load the image locally and start the server:
 
 ```bash
 docker load -i fusion-photos-docker-linux-amd64.tar.gz
 docker compose up -d --pull never
 ```
 
-Use the arm64 archive name on ARM systems. If you pair from Docker, use the computer's reachable LAN address or configure `PUBLIC_BASE_URL` for your domain; container-only IP addresses are not reachable from your phone.
+Use the arm64 archive name on ARM systems. Open http://localhost:8080. If the container registry is available, you can instead run `docker compose up -d` to pull the image. If you pair from Docker, use the computer's reachable LAN address or configure `PUBLIC_BASE_URL` for your domain; container-only IP addresses are not reachable from your phone.
 
 ## Option A: Docker (single container)
 

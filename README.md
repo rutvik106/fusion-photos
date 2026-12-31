@@ -20,16 +20,13 @@ You can use the computer's existing storage or an external drive. No programming
 
 ### Option 2 — Docker (if you already use Docker Desktop / Docker Engine)
 
-Download `docker-compose.yml` and the Docker image archive for your computer (amd64 or arm64) from the latest release. Save them in one folder. Then run:
+Download `docker-compose.yml` from the latest release, open a terminal in its folder, and run:
 
 ```bash
-docker load -i fusion-photos-docker-linux-amd64.tar.gz
-docker compose up -d --pull never
+docker compose up -d
 ```
 
-Use the arm64 archive name on ARM computers.
-
-The archive contains the prebuilt container. The [Docker guide](./docs/SELF_HOSTING.md#prebuilt-docker-image) also describes registry access and building from source.
+The public container image supports amd64 and arm64 computers. Downloadable image archives are also available for offline installation, as described in the [Docker guide](./docs/SELF_HOSTING.md#prebuilt-docker-image).
 
 Open **http://localhost:8080** in your browser and follow the 2-step **Setup Wizard**.
 

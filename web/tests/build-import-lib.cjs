@@ -13,6 +13,9 @@ const path = require('node:path')
 const root = path.join(__dirname, '..')
 const outDir = path.join(__dirname, '.build')
 
+// Clear stale compiler output from earlier module layouts.
+fs.rmSync(outDir, { recursive: true, force: true })
+
 execFileSync(
   process.execPath,
   [

@@ -8,9 +8,9 @@
  * Run: npm run test:import
  */
 const assert = require('node:assert')
-const { pairSidecars, mergeSidecars, baseOfSidecar, isSidecarJson } = require('./.build/sidecar.js')
-const { overlayFromTakeout, takeoutTimestampToIso } = require('./.build/mapping.js')
-const { extOf, albumPathOf } = require('./.build/takeout.js')
+const { pairSidecars, mergeSidecars, baseOfSidecar, isSidecarJson } = require('./.build/import/sidecar.js')
+const { overlayFromTakeout, takeoutTimestampToIso } = require('./.build/import/mapping.js')
+const { extOf, albumPathOf } = require('./.build/import/takeout.js')
 
 let count = 0
 function test(name, fn) {
@@ -208,7 +208,7 @@ function withRelPath(file, relPath) {
 ;(async () => {
   console.log('takeout: discovery (async)')
 
-  const { discoverTakeout } = require('./.build/takeout.js')
+  const { discoverTakeout } = require('./.build/import/takeout.js')
 
   const still = withRelPath(
     new File([new Uint8Array([1, 2, 3])], 'IMG_1.HEIC', { type: 'image/heic' }),

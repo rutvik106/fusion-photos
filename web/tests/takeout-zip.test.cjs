@@ -6,8 +6,8 @@
  * fixture files or external tooling. Run: npm run test:import
  */
 const assert = require('node:assert')
-const { readZipDirectory, readZipEntry, zipEntryDataOffset } = require('./.build/zipCentralDirectory.js')
-const { bufferSource } = require('./.build/byteSource.js')
+const { readZipDirectory, readZipEntry, zipEntryDataOffset } = require('./.build/import/zipCentralDirectory.js')
+const { bufferSource } = require('./.build/import/byteSource.js')
 
 let count = 0
 function test(name, fn) {
@@ -199,7 +199,7 @@ const FILES = [
 
   console.log('zip: native byte source')
   await test('tauriFileSource reads ranges through the bridge', async () => {
-    const { tauriFileSource } = require('./.build/tauriByteSource.js')
+    const { tauriFileSource } = require('./.build/import/tauriByteSource.js')
     const backing = buildZip(FILES)
     const calls = []
     const bridge = {

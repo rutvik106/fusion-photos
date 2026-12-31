@@ -49,7 +49,7 @@ jobs:
           if (!(Test-Path (Join-Path $install 'fusion-photos-server.exe'))) { throw 'Server not installed' }
           if (!(Test-Path (Join-Path $install 'windows-launcher.vbs'))) { throw 'Launcher not installed' }
           $launcher = Join-Path $install 'windows-launcher.vbs'
-          Start-Process -FilePath "$env:WINDIR\System32\wscript.exe" -ArgumentList "`"$launcher`" --background" -Wait
+          Start-Process -FilePath "$env:WINDIR\System32\wscript.exe" -ArgumentList "`"$launcher`" --background"
           try {
             $info = $null
             for ($attempt = 0; $attempt -lt 30; $attempt++) {
